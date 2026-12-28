@@ -23,10 +23,10 @@ class CreativeCreateModel extends CreativeEditModel implements \JsonSerializable
         bool $isSocial,
         bool $isNative,
         bool $isReadyForErir,
-        int $initialContractId,
         array $urls = [],
         ?array $kktuCode = [],
         ?string $targetAudienceDescription = null,
+        array $initialContractIds = [],
         ?int $organizationId = null
     ) {
         parent::__construct(
@@ -36,10 +36,10 @@ class CreativeCreateModel extends CreativeEditModel implements \JsonSerializable
             $isSocial,
             $isNative,
             $isReadyForErir,
-            $initialContractId,
             $urls,
             $kktuCode,
-            $targetAudienceDescription
+            $targetAudienceDescription,
+            $initialContractIds
         );
         $this->organizationId = $organizationId;
     }
@@ -115,10 +115,10 @@ class CreativeCreateModel extends CreativeEditModel implements \JsonSerializable
             $constructorParams["isSocial"],
             $constructorParams["isNative"],
             $constructorParams["isReadyForErir"],
-            $constructorParams["initialContractId"],
             $constructorParams["urls"],
             $constructorParams["kktuCode"] ?? null,
             $constructorParams["targetAudienceDescription"] ?? null,
+            $constructorParams["initialContractIds"],
             $constructorParams["organizationId"] ?? null
         );
     }

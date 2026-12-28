@@ -27,7 +27,9 @@ class CreativeEditModel implements \JsonSerializable
     protected ?array $kktuCode;
     protected ?string $targetAudienceDescription;
     protected bool $isReadyForErir;
-    protected int $initialContractId;
+
+    /** @var array<int> $initialContractIds */
+    protected array $initialContractIds;
 
     public function __construct(
         CreativeType $type,
@@ -36,10 +38,10 @@ class CreativeEditModel implements \JsonSerializable
         bool $isSocial,
         bool $isNative,
         bool $isReadyForErir,
-        int $initialContractId,
         array $urls = [],
         ?array $kktuCode = [],
-        ?string $targetAudienceDescription = null
+        ?string $targetAudienceDescription = null,
+        array $initialContractIds = []
     ) {
         $this->type = $type;
         $this->form = $form;
@@ -52,7 +54,8 @@ class CreativeEditModel implements \JsonSerializable
         $this->kktuCode = $kktuCode;
         $this->targetAudienceDescription = $targetAudienceDescription;
         $this->isReadyForErir = $isReadyForErir;
-        $this->initialContractId = $initialContractId;
+        $initialContractIds && (function(int ...$_) {})( ...$initialContractIds);
+        $this->initialContractIds = $initialContractIds;
     }
 
     public function getType(): CreativeType
@@ -106,14 +109,17 @@ class CreativeEditModel implements \JsonSerializable
         return $this->isReadyForErir;
     }
 
-    public function getInitialContractId(): int
+    /**
+     * @return array<int>
+     */
+    public function getInitialContractIds(): array
     {
-        return $this->initialContractId;
+        return $this->initialContractIds;
     }
 
     protected static function required(): array
     {
-        return ['type', 'form', 'description', 'isSocial', 'isNative', 'urls', 'isReadyForErir', 'initialContractId'];
+        return ['type', 'form', 'description', 'isSocial', 'isNative', 'urls', 'isReadyForErir', 'initialContractIds'];
     }
 
     /**
@@ -155,8 +161,11 @@ class CreativeEditModel implements \JsonSerializable
                 );
                 break;
 
-            case "initialContractId":
-                yield \Closure::fromCallable('intval');
+            case "initialContractIds":
+                yield fn ($array) => array_map(
+                    \Closure::fromCallable('intval'),
+                    (array)$array
+                );
                 break;
         };
     }
@@ -191,10 +200,10 @@ class CreativeEditModel implements \JsonSerializable
             $constructorParams["isSocial"],
             $constructorParams["isNative"],
             $constructorParams["isReadyForErir"],
-            $constructorParams["initialContractId"],
             $constructorParams["urls"],
             $constructorParams["kktuCode"] ?? null,
-            $constructorParams["targetAudienceDescription"] ?? null
+            $constructorParams["targetAudienceDescription"] ?? null,
+            $constructorParams["initialContractIds"]
         );
     }
 

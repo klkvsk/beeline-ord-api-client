@@ -172,7 +172,7 @@ return dto\schema(
                 dto\field('kktuCode', t\list_(t\object('Creative\\KktuCode'))),
                 dto\field('targetAudienceDescription', t\string()),
                 dto\field('isReadyForErir', t\bool(), true),
-                dto\field('initialContractId', t\int(), true),
+                dto\field('initialContractIds', t\list_(t\int()), true),
             ]
         ),
         dto\object(
